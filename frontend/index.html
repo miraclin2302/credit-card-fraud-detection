@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Card Fraud Detection System</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>Credit Card Fraud Detection System</span>
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="nav-link active">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="#predict" class="nav-link">
+                    <i class="fas fa-search"></i> Predict
+                </a>
+                <a href="#dashboard" class="nav-link">
+                    <i class="fas fa-chart-line"></i> Dashboard
+                </a>
+                <a href="#about" class="nav-link">
+                    <i class="fas fa-info-circle"></i> About
+                </a>
+            </div>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        AI-Powered Fraud Detection
+                        <span class="gradient-text">Protecting Your Transactions</span>
+                    </h1>
+                    <p class="hero-description">
+                        Advanced machine learning algorithms analyze credit card transactions in real-time 
+                        to detect and prevent fraudulent activities with 99%+ accuracy.
+                    </p>
+                    <div class="hero-features">
+                        <div class="feature-badge">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Real-time Detection</span>
+                        </div>
+                        <div class="feature-badge">
+                            <i class="fas fa-check-circle"></i>
+                            <span>99%+ Accuracy</span>
+                        </div>
+                        <div class="feature-badge">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Explainable AI</span>
+                        </div>
+                    </div>
+                    <div class="hero-buttons">
+                        <a href="#predict" class="btn btn-primary">
+                            <i class="fas fa-play"></i> Start Detection
+                        </a>
+                        <a href="#dashboard" class="btn btn-secondary">
+                            <i class="fas fa-chart-bar"></i> View Dashboard
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="stats-card floating">
+                        <div class="stats-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="stats-info">
+                            <h3 id="hero-total-transactions">0</h3>
+                            <p>Transactions Analyzed</p>
+                        </div>
+                    </div>
+                    <div class="stats-card floating delay-1">
+                        <div class="stats-icon fraud">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stats-info">
+                            <h3 id="hero-fraud-detected">0</h3>
+                            <p>Fraud Detected</p>
+                        </div>
+                    </div>
+                    <div class="stats-card floating delay-2">
+                        <div class="stats-icon success">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stats-info">
+                            <h3>99.8%</h3>
+                            <p>Accuracy Rate</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prediction Form Section -->
+    <section class="prediction-section" id="predict">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-search"></i> Transaction Analysis
+                </h2>
+                <p class="section-subtitle">Enter transaction details to detect potential fraud</p>
+            </div>
+
+            <div class="prediction-container">
+                <!-- Input Form -->
+                <div class="form-card">
+                    <form id="prediction-form">
+                        <div class="form-section">
+                            <h3 class="form-section-title">
+                                <i class="fas fa-credit-card"></i> Transaction Details
+                            </h3>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="transaction-id">
+                                        <i class="fas fa-hashtag"></i> Transaction ID
+                                    </label>
+                                    <input type="text" id="transaction-id" placeholder="e.g., TXN_123456" readonly>
+                                    <small>Auto-generated</small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="amount">
+                                        <i class="fas fa-dollar-sign"></i> Amount *
+                                    </label>
+                                    <input type="number" id="amount" step="0.01" min="0" placeholder="e.g., 150.50" required>
+                                    <small>Transaction amount in USD</small>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="time">
+                                        <i class="fas fa-clock"></i> Time (seconds)
+                                    </label>
+                                    <input type="number" id="time" value="12345" placeholder="e.g., 12345">
+                                    <small>Seconds since first transaction</small>
+                                </div>
+                                <div class="form-group">
+                                    <label>
+                                        <i class="fas fa-cog"></i> Quick Preset
+                                    </label>
+                                    <select id="preset-select" class="form-control">
+                                        <option value="">Custom Values</option>
+                                        <option value="normal">Normal Transaction</option>
+                                        <option value="suspicious">Suspicious Transaction</option>
+                                        <option value="fraud">High Risk Fraud</option>
+                                    </select>
+                                    <small>Load preset values</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3 class="form-section-title">
+                                <i class="fas fa-chart-line"></i> Feature Values
+                                <span class="toggle-features" id="toggle-features">
+                                    <i class="fas fa-chevron-down"></i> Show Advanced
+                                </span>
+                            </h3>
+                            
+                            <div class="features-grid" id="features-grid">
+                                <!-- V1-V28 will be generated dynamically -->
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" id="reset-btn">
+                                <i class="fas fa-redo"></i> Reset
+                            </button>
+                            <button type="submit" class="btn btn-primary" id="predict-btn">
+                                <i class="fas fa-shield-alt"></i> Analyze Transaction
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Loading Spinner -->
+                    <div class="loading-overlay" id="loading-overlay">
+                        <div class="spinner"></div>
+                        <p>Analyzing transaction...</p>
+                    </div>
+                </div>
+
+                <!-- Results Card -->
+                <div class="results-card" id="results-card">
+                    <div class="results-header">
+                        <h3>
+                            <i class="fas fa-clipboard-check"></i> Analysis Results
+                        </h3>
+                        <span class="timestamp" id="result-timestamp"></span>
+                    </div>
+
+                    <div class="result-placeholder" id="result-placeholder">
+                        <i class="fas fa-chart-pie"></i>
+                        <p>Results will appear here after analysis</p>
+                    </div>
+
+                    <div class="result-content" id="result-content" style="display: none;">
+                        <!-- Fraud Status Badge -->
+                        <div class="fraud-status" id="fraud-status">
+                            <div class="status-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="status-text">
+                                <h4 id="fraud-verdict">Analyzing...</h4>
+                                <p id="fraud-recommendation"></p>
+                            </div>
+                        </div>
+
+                        <!-- Risk Metrics -->
+                        <div class="risk-metrics">
+                            <div class="metric-item">
+                                <div class="metric-label">
+                                    <i class="fas fa-percentage"></i> Fraud Probability
+                                </div>
+                                <div class="metric-value" id="fraud-probability">0%</div>
+                                <div class="metric-bar">
+                                    <div class="metric-fill" id="fraud-probability-bar"></div>
+                                </div>
+                            </div>
+
+                            <div class="metric-item">
+                                <div class="metric-label">
+                                    <i class="fas fa-exclamation-triangle"></i> Risk Score
+                                </div>
+                                <div class="metric-value" id="risk-score">0/100</div>
+                                <div class="metric-bar">
+                                    <div class="metric-fill" id="risk-score-bar"></div>
+                                </div>
+                            </div>
+
+                            <div class="metric-item">
+                                <div class="metric-label">
+                                    <i class="fas fa-chart-area"></i> Anomaly Score
+                                </div>
+                                <div class="metric-value" id="anomaly-score">0%</div>
+                                <div class="metric-bar">
+                                    <div class="metric-fill" id="anomaly-score-bar"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Additional Details -->
+                        <div class="result-details">
+                            <div class="detail-row">
+                                <span class="detail-label">Risk Level:</span>
+                                <span class="detail-value risk-badge" id="risk-level">Low</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Confidence:</span>
+                                <span class="detail-value" id="confidence">0%</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Processing Time:</span>
+                                <span class="detail-value" id="processing-time">0ms</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section class="dashboard-section" id="dashboard">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-chart-line"></i> System Dashboard
+                </h2>
+                <p class="section-subtitle">Real-time fraud detection statistics and insights</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Total Transactions -->
+                <div class="dashboard-card">
+                    <div class="card-icon">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 id="total-transactions">0</h3>
+                        <p>Total Transactions</p>
+                    </div>
+                    <div class="card-trend positive">
+                        <i class="fas fa-arrow-up"></i> Live
+                    </div>
+                </div>
+
+                <!-- Fraud Detected -->
+                <div class="dashboard-card fraud">
+                    <div class="card-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 id="fraud-transactions">0</h3>
+                        <p>Fraud Detected</p>
+                    </div>
+                    <div class="card-trend negative">
+                        <i class="fas fa-shield-alt"></i> Protected
+                    </div>
+                </div>
+
+                <!-- Safe Transactions -->
+                <div class="dashboard-card success">
+                    <div class="card-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 id="safe-transactions">0</h3>
+                        <p>Safe Transactions</p>
+                    </div>
+                    <div class="card-trend positive">
+                        <i class="fas fa-check"></i> Verified
+                    </div>
+                </div>
+
+                <!-- Average Response Time -->
+                <div class="dashboard-card">
+                    <div class="card-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 id="avg-response-time">0ms</h3>
+                        <p>Avg Response Time</p>
+                    </div>
+                    <div class="card-trend">
+                        <i class="fas fa-bolt"></i> Real-time
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Status -->
+            <div class="system-status">
+                <div class="status-header">
+                    <h3><i class="fas fa-server"></i> System Status</h3>
+                    <button class="btn btn-small" id="refresh-status">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+                <div class="status-grid">
+                    <div class="status-item">
+                        <div class="status-indicator" id="api-status-indicator"></div>
+                        <div class="status-info">
+                            <h4>API Server</h4>
+                            <p id="api-status-text">Checking...</p>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-indicator" id="model-status-indicator"></div>
+                        <div class="status-info">
+                            <h4>ML Models</h4>
+                            <p id="model-status-text">Checking...</p>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-indicator online"></div>
+                        <div class="status-info">
+                            <h4>Frontend</h4>
+                            <p>Online</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About This System</h2>
+                    <p>
+                        This Credit Card Fraud Detection System uses advanced machine learning algorithms 
+                        including XGBoost, LSTM neural networks, and Autoencoders to analyze transaction 
+                        patterns and detect fraudulent activities in real-time.
+                    </p>
+                    <div class="tech-stack">
+                        <h3>Technologies Used</h3>
+                        <div class="tech-badges">
+                            <span class="tech-badge">Python</span>
+                            <span class="tech-badge">TensorFlow</span>
+                            <span class="tech-badge">XGBoost</span>
+                            <span class="tech-badge">FastAPI</span>
+                            <span class="tech-badge">Streamlit</span>
+                            <span class="tech-badge">SHAP</span>
+                        </div>
+                    </div>
+                    <div class="features-list">
+                        <h3>Key Features</h3>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Real-time fraud detection</li>
+                            <li><i class="fas fa-check"></i> Ensemble ML models</li>
+                            <li><i class="fas fa-check"></i> Explainable AI with SHAP</li>
+                            <li><i class="fas fa-check"></i> Drift detection</li>
+                            <li><i class="fas fa-check"></i> RESTful API</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-box">
+                        <i class="fas fa-database"></i>
+                        <h3>284K+</h3>
+                        <p>Training Transactions</p>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fas fa-brain"></i>
+                        <h3>3</h3>
+                        <p>ML Models</p>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>99%+</h3>
+                        <p>Accuracy</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4><i class="fas fa-shield-alt"></i> FraudNet-X</h4>
+                    <p>Advanced Credit Card Fraud Detection System powered by AI/ML</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#predict">Predict</a></li>
+                        <li><a href="#dashboard">Dashboard</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="http://localhost:8000/docs" target="_blank">API Documentation</a></li>
+                        <li><a href="http://localhost:8501" target="_blank">Streamlit Dashboard</a></li>
+                        <li><a href="#">GitHub Repository</a></li>
+                        <li><a href="#">User Guide</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-envelope"></i> info@fraudnet-x.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> AI Research Lab</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 FraudNet-X. All rights reserved. | Built with ❤️ using AI/ML</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-message">Success!</span>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
